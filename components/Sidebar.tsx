@@ -1,0 +1,78 @@
+"use client"
+
+
+import Link from 'next/link'
+import Image from 'next/image'
+import { usePathname } from 'next/navigation'
+import { navItems } from '@/constants'
+import { cn } from "@/lib/utils"
+import { avatarPlaceholderUrl } from '@/constants'
+
+const Sidebar = () => {
+  const pathname = usePathname();
+
+
+  return (
+    <aside className='sidebar'>
+        <Link href="/">
+            <Image
+                src="/logo-new.png"
+                alt="logo"
+                width={180}
+                height={50}
+                className='hidden h-auto lg:block'
+                />
+            <Image
+                src="/logo-mobile.png"
+                alt="logo"
+                width={52}
+                height={52}
+                className='lg:hidden'
+                />
+        </Link>
+
+        <nav className='sidebar-nav'>
+            <ul className='flex flex-1 flex-col gap-6'>
+              {navItems.map(({ url, name, icon}) =>(
+              
+               <Link key={name} href={url} className='lg:w-full'>
+                  <li className={ cn ("sidebar-nav-item",(pathname===url) && 'shad-active')}>
+                    <Image 
+                      src={icon} 
+                      alt={name} 
+                      width={24} 
+                      height={24}
+                      className={cn("nav-icon", pathname=== url && "nav-icon-active")}
+                      >
+
+                    </Image>
+                    <p className='hidden lg:block'>{name}</p>
+                  </li>
+
+               </Link>
+              ))}
+            </ul>
+        </nav>
+
+        <div className='sidebar-user-info'>
+          <Image 
+            src={avatarPlaceholderUrl} 
+            alt="avatar" 
+            width={44} 
+            height={44} 
+            className='sidebar-user-avatar'
+            />
+            <div className='hidden lg:block'>
+              {/* <p className='capitalize'>{fullName}</p>
+              <p className="caption">{email}</p>
+ */}
+            </div>
+
+        </div>
+
+
+    </aside>
+  )
+}
+
+export default Sidebar
